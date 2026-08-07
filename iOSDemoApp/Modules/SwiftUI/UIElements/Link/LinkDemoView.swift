@@ -19,6 +19,17 @@ struct LinkDemoView: View {
                     Label("Apple Developer Documentation", systemImage: "link")
                 }
             }
+            
+            Section("Markdown") {
+                Text("Kind of like [this](https://developer.apple.com/documentation/swiftui/text).")
+//                Text("[Emergency?](tel:911)")
+//                Text("[Need Help?](mailto:javiercruzsantiago@gmail.com)")
+                Text("Custom implementation for [link](data:do-something)")
+                    .environment(\.openURL, .init(handler: { url in
+                        print("Do something with \(url)")
+                        return .handled
+                    }))
+            }
         }
         .navigationTitle("Link")
     }
