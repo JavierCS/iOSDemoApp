@@ -10,7 +10,10 @@ import SwiftUI
 struct DownloaderView: View {
     @StateObject private var viewModel: DownloaderViewModel
     
-    init(filesManager: AppFilesManager = .init(), location: URL = AppFilesManager.documentsRoot) {
+    init(
+        filesManager: AppFilesManager = .init(),
+        location: URL = AppFilesManager.documentsRoot
+    ) {
         _viewModel = StateObject(wrappedValue: .init(filesManager: filesManager, location: location))
     }
     
@@ -75,7 +78,7 @@ struct DownloaderView: View {
                     Text("Give me a name for your new folder.")
                 }
             )
-            .navigationTitle("Downloader")
+            .navigationTitle(viewModel.folderTitle)
     }
     
     @ViewBuilder
@@ -95,7 +98,7 @@ struct DownloaderView: View {
     var itemsList: some View {
         List(viewModel.items) { item in
             NavigationLink {
-                DownloaderView(filesManager: viewModel.filesManager)
+                destination(for: item)
             } label: {
                 Label(item.description, systemImage: item.sfSymbolName)
             }
@@ -108,6 +111,16 @@ struct DownloaderView: View {
                     Image(systemName: "trash")
                 }
             }
+        }
+    }
+    
+    @ViewBuilder
+    func destination(for file: AppFile) -> some View {
+        switch file.type {
+        case .folder:
+            DownloaderView(filesManager: viewModel.filesManager, location: file.url)
+        case .file:
+            Text("\(file.description) preview")
         }
     }
 }

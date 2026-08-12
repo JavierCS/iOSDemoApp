@@ -10,6 +10,7 @@ import SwiftUI
 
 @MainActor
 final class DownloaderViewModel: ObservableObject {
+    @Published var folderTitle: String = "Downloader"
     @Published var items: [AppFile] = []
     @Published var rawUrl: String = ""
     @Published var showDownloadAlert: Bool = false
@@ -21,6 +22,7 @@ final class DownloaderViewModel: ObservableObject {
     let location: URL
     
     init(filesManager: AppFilesManager = .init(), location: URL) {
+        self.folderTitle = location.lastPathComponent
         self.filesManager = filesManager
         self.location = location
     }
