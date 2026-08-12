@@ -45,7 +45,6 @@ struct SwiftUIListView: View {
             customComponentsSection
             unsplashSection
         }
-        .listStyle(.sidebar)
     }
     
     var uiElementsSection: some View {
@@ -287,11 +286,14 @@ struct SwiftUIListView: View {
             } label: {
                 Label {
                     Text("Unsplash")
+                        .foregroundStyle(Color.primary)
                     Text("This section of the app uses the Unsplasy API")
+                        .foregroundStyle(Color.secondary)
                 } icon: {
                     Image(systemName: "photo")
                 }
             }
+            .disabled(true)
         }
     }
 }

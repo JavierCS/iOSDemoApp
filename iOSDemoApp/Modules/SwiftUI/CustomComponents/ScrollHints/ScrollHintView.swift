@@ -77,7 +77,7 @@ struct ScrollHintView: View {
                     UserDefaults.standard.set(count + 1, forKey: key)
                 }
             }
-            .onChange(of: animate) { value in
+            .onChange(of: animate) { _, value in
                 guard value else { return }
                 animate(using: proxy)
             }

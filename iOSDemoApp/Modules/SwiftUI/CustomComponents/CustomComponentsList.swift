@@ -25,9 +25,18 @@ struct CustomComponentsList: View {
                     Image(systemName: "appwindow.swipe.rectangle")
                 }
             }
-
+            
+            NavigationLink {
+                DownloaderView()
+            } label: {
+                Label {
+                    Text("Downloader")
+                    Text("Download files and manage them.")
+                } icon: {
+                    Image(systemName: "square.and.arrow.down")
+                }
+            }
         }
-        .listStyle(.sidebar)
     }
 }
 
