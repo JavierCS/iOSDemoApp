@@ -18,11 +18,13 @@ final class DownloaderViewModel: ObservableObject {
     @Published var showNewFolderAlert: Bool = false
     @Published var isLoading: Bool = false
     
+    let downloader: Downloader
     let filesManager: AppFilesManager
     let location: URL
     
     init(filesManager: AppFilesManager = .init(), location: URL) {
         self.folderTitle = location.lastPathComponent
+        self.downloader = Downloader()
         self.filesManager = filesManager
         self.location = location
     }
@@ -45,6 +47,17 @@ final class DownloaderViewModel: ObservableObject {
         isLoading = true
         do {
             try await filesManager.createFolder(named: folderName, at: location)
+            await loadFolderContent()
+        } catch {
+            fatalError()
+        }
+    }
+    
+    func downloadFile(at rawUrl: String) async {
+        guard let url = URL(string: rawUrl) else { return }
+        do {
+            let downloadResult = try await downloader.downloadFile(at: url)
+            try await filesManager.save(downloadResult.data, withName: downloadResult.response.suggestedFilename ?? Date().description(with: .current), in: location)
             await loadFolderContent()
         } catch {
             fatalError()

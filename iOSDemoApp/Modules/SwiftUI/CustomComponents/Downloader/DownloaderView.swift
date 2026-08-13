@@ -47,6 +47,9 @@ struct DownloaderView: View {
                     TextField("URL", text: $viewModel.rawUrl)
                     
                     Button(role: .confirm) {
+                        Task {
+                            await viewModel.downloadFile(at: viewModel.rawUrl)
+                        }
                         print("Downloading...")
                     } label: {
                         Text("Download")

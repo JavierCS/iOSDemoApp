@@ -7,7 +7,9 @@
 
 import Foundation
 
-public struct Downloader {
+public typealias DownloadResult = (data: Data, response: URLResponse)
+
+public struct Downloader: Sendable {
     static let identifier: String = "DownloaderIdentifier"
     static let queueLabel: String = "DownloaderQueue"
     
@@ -19,9 +21,9 @@ public struct Downloader {
         self.queue = DispatchQueue(label: Self.queueLabel)
     }
     
-    public func downloadFile(at url: URL) async throws -> Data {
-        let (data, response) = try await session.data(from: url)
-        return data
+    public func downloadFile(at url: URL) async throws -> DownloadResult {
+        let downloadResult = try await session.data(from: url)
+        return downloadResult
     }
     
     public func backgroundDownload(for url: URL) {

@@ -24,6 +24,11 @@ public actor AppFilesManager {
         try manager.createDirectory(at: folderLocation, withIntermediateDirectories: true)
     }
     
+    public func save(_ data: Data, withName name: String, in location: URL) throws {
+        let fileUrl = location.appending(path: name)
+        manager.createFile(atPath: fileUrl.path(), contents: data)
+    }
+    
     // MARK: Read
     public func content(at location: URL) throws -> [AppFile] {
         let content = try manager.contentsOfDirectory(at: location, includingPropertiesForKeys: [.isDirectoryKey])
