@@ -42,6 +42,9 @@ public actor AppFilesManager {
     }
     
     // MARK: Update
+    public func move(from url: URL, to destinationUrl: URL) throws {
+        try manager.moveItem(at: url, to: url)
+    }
     
     // MARK: Delete
     @discardableResult
